@@ -1,0 +1,32 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.74'
+}
+
+base {
+    archivesName = 'create_hydroponics'
+    group = 'com.example.hydroponics'
+    version = '0.1.0'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven { url = 'https://maven.createmod.net/' }
+    maven { url = 'https://mvn.devos.one/snapshots/' }
+    mavenCentral()
+}
+
+dependencies {
+    implementation "net.neoforged:neoforge:${neoforge_version}"
+    compileOnly "com.simibubi.create:create-1.21.1:${create_version}:slim"
+}
+
+neoForge {
+    version = project.neoforge_version
+    mods {
+        create_hydroponics {
+            sourceSet sourceSets.main
+        }
+    }
+}
